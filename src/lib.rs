@@ -11,18 +11,18 @@ const INCLUDE_DIR: &str = "include";
 ///
 /// Only valid during build (`cargo clean` removes these files).
 pub fn occt_path() -> PathBuf {
-    // moves the output into target/TARGET/OCCT
-    // this way its less likely to be rebuilt without a cargo clean
-    Path::new(&var("OUT_DIR").expect("missing OUT_DIR")).join("../../../../OCCT")
+    // Keep headers, libraries and the CMake cache separate across OCCT releases.
+    Path::new(&var("OUT_DIR").expect("missing OUT_DIR"))
+        .join(concat!("../../../../OCCT-", env!("CARGO_PKG_VERSION")))
 }
 
 /// Build the OCCT library.
 pub fn build_occt() {
     cmake::Config::new(Path::new(env!("OCCT_SRC_DIR")))
-        .define("BUILD_PATCH", Path::new(env!("OCCT_PATCH_DIR")))
         .define("BUILD_LIBRARY_TYPE", "Static")
         .define("BUILD_MODULE_ApplicationFramework", "FALSE")
         .define("BUILD_MODULE_Draw", "FALSE")
+        .define("BUILD_MODULE_Visualization", "FALSE")
         .define("USE_D3D", "FALSE")
         .define("USE_DRACO", "FALSE")
         .define("USE_EIGEN", "FALSE")
@@ -34,7 +34,6 @@ pub fn build_occt() {
         .define("USE_OPENVR", "FALSE")
         .define("USE_RAPIDJSON", "FALSE")
         .define("USE_TBB", "FALSE")
-        .define("USE_TCL", "FALSE")
         .define("USE_TK", "FALSE")
         .define("USE_VTK", "FALSE")
         .define("USE_XLIB", "FALSE")
