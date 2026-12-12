@@ -1,5 +1,11 @@
 # occt-sys
 
+This standalone repository was split from [bschwind/opencascade-rs](https://github.com/bschwind/opencascade-rs/tree/3b6d77be7bf5bf4ab4694683eeecee7311231cd0/crates/occt-sys) at commit `3b6d77be7bf5bf4ab4694683eeecee7311231cd0` using `git subtree split --prefix=crates/occt-sys`. The original authors and license are retained. The original upstream package notes follow below.
+
+After cloning, run `git submodule update --init --depth 1` to fetch the pinned OCCT sources. Before publishing a fork, update the repository field in Cargo.toml to your own URL.
+
+## Upstream notes
+
 This crate exists as a means to access the OCCT source code via crates.io. It is focused on just the geometry kernel and interchange formats of OpenCascade, and not other parts such as visualization logic. The crate size limit was increased to hold this repo, as otherwise the C++ code exceeds the default limits for a crate hosted on crates.io.
 
 The version of this crate matches the upstream version of the OpenCascade code it provides.
